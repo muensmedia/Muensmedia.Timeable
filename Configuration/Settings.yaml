@@ -1,0 +1,7 @@
+Neos:
+  ContentRepositoryRegistry:
+    presets:
+      'default':
+        commandHooks:
+          'Muensmedia.Timeable:TimeableUpdateCommandHook':
+            factoryObjectName: 'Muensmedia\Timeable\Hook\TimeableUpdateCommandHookFactory'

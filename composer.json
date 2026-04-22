@@ -1,0 +1,31 @@
+{
+  "name": "muensmedia/timeable",
+  "description": "Muensmedia.Timeable is a package which enhances the usability of the official Neos.TimeableNodeVisibility package.",
+  "type": "neos-plugin",
+  "keywords": [
+    "neos",
+    "neoscms",
+    "flow",
+    "timeable"
+  ],
+  "authors": [
+    {
+      "name": "MUENSMEDIA GmbH",
+      "homepage": "https://muensmedia.de"
+    }
+  ],
+  "require": {
+    "neos/neos": "^9",
+    "neos/timeable-node-visibility": "^9"
+  },
+  "autoload": {
+    "psr-4": {
+      "Muensmedia\\Timeable\\": "Classes/"
+    }
+  },
+  "extra": {
+    "neos": {
+      "package-key": "Muensmedia.Timeable"
+    }
+  }
+}

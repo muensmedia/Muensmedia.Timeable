@@ -1,0 +1,6 @@
+'Neos.Neos:Hidable':
+  properties:
+    _hidden:
+      ui:
+        inspector:
+          hidden: 'ClientEval:(node.properties.enableAfterDateTime || node.properties.disableAfterDateTime)'

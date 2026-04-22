@@ -11,8 +11,8 @@ use Neos\Flow\Annotations as Flow;
 #[Flow\Proxy(false)]
 class TimeableUpdateCommandHookFactory implements CommandHookFactoryInterface
 {
-  public function build(CommandHooksFactoryDependencies $commandHooksFactoryDependencies): CommandHookInterface
-  {
-    return new TimeableUpdateCommandHook();
-  }
+    public function build(CommandHooksFactoryDependencies $commandHooksFactoryDependencies): CommandHookInterface
+    {
+        return new TimeableUpdateCommandHook();
+    }
 }

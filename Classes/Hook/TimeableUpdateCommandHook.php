@@ -18,46 +18,46 @@ use Neos\Flow\Annotations as Flow;
  */
 class TimeableUpdateCommandHook implements CommandHookInterface
 {
-  #[Flow\Inject]
-  protected TimeableUpdateService $timeableUpdateService;
+    #[Flow\Inject]
+    protected TimeableUpdateService $timeableUpdateService;
 
-  #[Flow\Inject]
-  protected \Neos\ContentRepositoryRegistry\ContentRepositoryRegistry $contentRepositoryRegistry;
+    #[Flow\Inject]
+    protected \Neos\ContentRepositoryRegistry\ContentRepositoryRegistry $contentRepositoryRegistry;
 
-  public function onBeforeHandle(CommandInterface $command): CommandInterface
-  {
-    return $command;
-  }
-
-  /**
-   * @throws AccessDenied
-   */
-  public function onAfterHandle(CommandInterface $command, PublishedEvents $events): Commands
-  {
-    if (!$command instanceof SetNodeProperties) {
-      return Commands::createEmpty();
+    public function onBeforeHandle(CommandInterface $command): CommandInterface
+    {
+        return $command;
     }
 
-    $cr = $this->contentRepositoryRegistry->get(
-      \Neos\ContentRepository\Core\SharedModel\ContentRepository\ContentRepositoryId::fromString('default')
-    );
+    /**
+     * @throws AccessDenied
+     */
+    public function onAfterHandle(CommandInterface $command, PublishedEvents $events): Commands
+    {
+        if (!$command instanceof SetNodeProperties) {
+            return Commands::createEmpty();
+        }
 
-    $subgraph = $cr->getContentGraph($command->workspaceName)
-      ->getSubgraph(
-        $command->originDimensionSpacePoint->toDimensionSpacePoint(),
-        VisibilityConstraints::createEmpty()
-      );
+        $cr = $this->contentRepositoryRegistry->get(
+            \Neos\ContentRepository\Core\SharedModel\ContentRepository\ContentRepositoryId::fromString('default')
+        );
 
-    $node = $subgraph->findNodeById($command->nodeAggregateId);
-    if ($node === null) {
-      return Commands::createEmpty();
+        $subgraph = $cr->getContentGraph($command->workspaceName)
+            ->getSubgraph(
+                $command->originDimensionSpacePoint->toDimensionSpacePoint(),
+                VisibilityConstraints::createEmpty()
+            );
+
+        $node = $subgraph->findNodeById($command->nodeAggregateId);
+        if ($node === null) {
+            return Commands::createEmpty();
+        }
+
+        $timeableUpdateCommand = $this->timeableUpdateService->buildTimeableUpdateCommand($command, $node);
+        if ($timeableUpdateCommand === null) {
+            return Commands::createEmpty();
+        }
+
+        return Commands::fromArray([$timeableUpdateCommand]);
     }
-
-    $timeableUpdateCommand = $this->timeableUpdateService->buildTimeableUpdateCommand($command, $node);
-    if ($timeableUpdateCommand === null) {
-      return Commands::createEmpty();
-    }
-
-    return Commands::fromArray([$timeableUpdateCommand]);
-  }
 }

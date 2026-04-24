@@ -5,10 +5,10 @@
 by automatically disabling nodes in the Neos backend as soon as `enableAfterDateTime` is
 set to a date in the future.
 
-| no date is set                     | a date is set                           |
-|------------------------------------|-----------------------------------------|
-| visibility can be changed manually | visibility is set automatically by date |
-| ![image](/screenshots/before.png)  | ![image](/screenshots/after.png)        | 
+| no date is set                                                                            | a date is set                                                                             |
+|-------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------|
+| visibility can be changed manually                                                        | visibility is set automatically by date                                                   |
+| ![image](https://github.com/user-attachments/assets/6fb18d6e-8324-4a8e-b6b3-c56a0ac8449b) | ![image](https://github.com/user-attachments/assets/7ec67ca8-3895-4af5-af90-5966329f3822) | 
 
 _This does not completely remove the possibility to manually disable nodes via the PageTree or ContentTree._
 

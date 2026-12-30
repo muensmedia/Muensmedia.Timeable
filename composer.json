@@ -24,6 +24,11 @@
       "Muensmedia\\Timeable\\": "Classes/"
     }
   },
+  "autoload-dev": {
+    "psr-4": {
+      "Muensmedia\\Timeable\\Tests\\": "Tests/"
+    }
+  },
   "extra": {
     "neos": {
       "package-key": "Muensmedia.Timeable"

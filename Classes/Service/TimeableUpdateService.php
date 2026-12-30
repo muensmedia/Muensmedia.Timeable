@@ -34,11 +34,14 @@ final readonly class TimeableUpdateService
             return null;
         }
 
-        $shouldBeDisabled = $this->isHiddenBySchedule(
-            $node->getProperty('enableAfterDateTime'),
-            $node->getProperty('disableAfterDateTime'),
-            new \DateTimeImmutable(),
-        );
+        $enableAfter = $node->getProperty('enableAfterDateTime');
+        $disableAfter = $node->getProperty('disableAfterDateTime');
+        // without a date the editor decides, so clearing the dates leaves the node as it is
+        if ($enableAfter === null && $disableAfter === null) {
+            return null;
+        }
+
+        $shouldBeDisabled = $this->isHiddenBySchedule($enableAfter, $disableAfter, new \DateTimeImmutable());
         // a node that is hidden through its parent only has no tag of its own to remove
         $isDisabled = $node->tags->withoutInherited()->contain(NeosSubtreeTag::disabled());
         if ($shouldBeDisabled === $isDisabled) {

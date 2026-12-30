@@ -57,7 +57,8 @@ final class TimeableUpdateCommandHookTest extends TestCase
     {
         yield 'publish date in the future' => ['+1 day', null, self::VISIBLE, 'hide'];
         yield 'publish date in the past' => ['-1 day', null, self::HIDDEN, 'show'];
-        yield 'dates cleared' => [null, null, self::HIDDEN, 'show'];
+        yield 'dates cleared on a hidden node' => [null, null, self::HIDDEN, null];
+        yield 'dates cleared on a visible node' => [null, null, self::VISIBLE, null];
         yield 'expiry in the future' => [null, '+1 day', self::VISIBLE, null];
         yield 'expiry in the past' => [null, '-1 day', self::VISIBLE, 'hide'];
         yield 'within the period' => ['-1 day', '+1 day', self::VISIBLE, null];
@@ -129,7 +130,7 @@ final class TimeableUpdateCommandHookTest extends TestCase
     {
         $command = $this->setProperties(['enableAfterDateTime' => null]);
 
-        self::assertSame([], $this->commandsAfter($command, $this->node(null, null, self::HIDDEN, self::PLAIN)));
+        self::assertSame([], $this->commandsAfter($command, $this->node('-1 day', null, self::HIDDEN, self::PLAIN)));
     }
 
     /**
